@@ -178,6 +178,7 @@ struct StlClassStatement
   StlInterfaceStatement members;
   StlTypeNameStatement extends;
   std::vector<StlTypeNameStatement> implements;
+  std::optional<StlTypeNameStatement> mocks;
 };
 
 using StlStatement = std::variant<std::monostate,

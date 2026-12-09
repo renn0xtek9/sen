@@ -649,8 +649,9 @@ bool operator==(const ClassSpec& lhs, const ClassSpec& rhs) noexcept
   }
 
   if (lhs.name != rhs.name || lhs.qualifiedName != rhs.qualifiedName || lhs.description != rhs.description ||
-      lhs.isInterface != rhs.isInterface || lhs.properties != rhs.properties || lhs.methods != rhs.methods ||
-      lhs.events != rhs.events || lhs.constructor != rhs.constructor || lhs.parents.size() != rhs.parents.size())
+      lhs.isInterface != rhs.isInterface || lhs.isAbstract != rhs.isAbstract || lhs.isMock != rhs.isMock ||
+      lhs.properties != rhs.properties || lhs.methods != rhs.methods || lhs.events != rhs.events ||
+      lhs.constructor != rhs.constructor || lhs.parents.size() != rhs.parents.size())
   {
     return false;
   }
@@ -765,6 +766,8 @@ std::string_view ClassType::getDescription() const noexcept { return spec_.descr
 bool ClassType::isInterface() const noexcept { return spec_.isInterface; }
 
 bool ClassType::isAbstract() const noexcept { return spec_.isAbstract; }
+
+bool ClassType::isMock() const noexcept { return spec_.isMock; }
 
 MemberHash ClassType::getId() const noexcept { return id_; }
 

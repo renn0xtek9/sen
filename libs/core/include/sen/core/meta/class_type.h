@@ -75,6 +75,7 @@ struct ClassSpec final
   bool isAbstract = false;
   RemoteProxyMaker remoteProxyMaker = nullptr;
   LocalProxyMaker localProxyMaker = nullptr;
+  bool isMock = false;
 };
 
 // Comparison operators
@@ -164,6 +165,9 @@ public:
 
   /// True if this class should not be instantiated.
   [[nodiscard]] bool isAbstract() const noexcept;
+
+  /// True if this class mocks another class.
+  [[nodiscard]] bool isMock() const noexcept;
 
   /// The unique class id (in this hierarchy).
   [[nodiscard]] MemberHash getId() const noexcept;

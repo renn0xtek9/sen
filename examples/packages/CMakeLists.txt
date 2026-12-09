@@ -53,3 +53,5 @@ if(NOT
   add_custom_target(examples_schema ALL DEPENDS ${final_schema_file})
 
 endif()
+
+add_subdirectory(unit_test_with_mocks)

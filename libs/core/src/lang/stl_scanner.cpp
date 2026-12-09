@@ -244,6 +244,7 @@ void StlScanner::addToken(StlTokenType type, const Var& value)
                                 {StlTokenType::keywordInterface, "interface"},
                                 {StlTokenType::keywordExtends, "extends"},
                                 {StlTokenType::keywordImplements, "implements"},
+                                {StlTokenType::keywordMocks, "mocks"},
                                 {StlTokenType::keywordStruct, "struct"},
                                 {StlTokenType::keywordVariant, "variant"},
                                 {StlTokenType::keywordImport, "import"},
@@ -463,32 +464,21 @@ StlToken StlScanner::identifierToken() const
   }
 
   using IdentifierMap = std::unordered_map<std::string, StlTokenType>;
-  static IdentifierMap identifierMap = {{"AND", StlTokenType::keywordAnd},
-                                        {"OR", StlTokenType::keywordOr},
-                                        {"fn", StlTokenType::keywordFunction},
-                                        {"event", StlTokenType::keywordEvent},
-                                        {"var", StlTokenType::keywordVar},
-                                        {"abstract", StlTokenType::keywordAbstract},
-                                        {"class", StlTokenType::keywordClass},
-                                        {"interface", StlTokenType::keywordInterface},
-                                        {"extends", StlTokenType::keywordExtends},
-                                        {"implements", StlTokenType::keywordImplements},
-                                        {"struct", StlTokenType::keywordStruct},
-                                        {"variant", StlTokenType::keywordVariant},
-                                        {"optional", StlTokenType::keywordOptional},
-                                        {"import", StlTokenType::keywordImport},
-                                        {"package", StlTokenType::keywordPackage},
-                                        {"enum", StlTokenType::keywordEnum},
-                                        {"sequence", StlTokenType::keywordSequence},
-                                        {"array", StlTokenType::keywordArray},
-                                        {"quantity", StlTokenType::keywordQuantity},
-                                        {"alias", StlTokenType::keywordAlias},
-                                        {"SELECT", StlTokenType::keywordSelect},
-                                        {"FROM", StlTokenType::keywordFrom},
-                                        {"WHERE", StlTokenType::keywordWhere},
-                                        {"BETWEEN", StlTokenType::keywordBetween},
-                                        {"IN", StlTokenType::keywordIn},
-                                        {"NOT", StlTokenType::keywordNot}};
+  static IdentifierMap identifierMap = {
+    {"AND", StlTokenType::keywordAnd},         {"OR", StlTokenType::keywordOr},
+    {"fn", StlTokenType::keywordFunction},     {"event", StlTokenType::keywordEvent},
+    {"var", StlTokenType::keywordVar},         {"abstract", StlTokenType::keywordAbstract},
+    {"class", StlTokenType::keywordClass},     {"interface", StlTokenType::keywordInterface},
+    {"extends", StlTokenType::keywordExtends}, {"implements", StlTokenType::keywordImplements},
+    {"mocks", StlTokenType::keywordMocks},     {"struct", StlTokenType::keywordStruct},
+    {"variant", StlTokenType::keywordVariant}, {"optional", StlTokenType::keywordOptional},
+    {"import", StlTokenType::keywordImport},   {"package", StlTokenType::keywordPackage},
+    {"enum", StlTokenType::keywordEnum},       {"sequence", StlTokenType::keywordSequence},
+    {"array", StlTokenType::keywordArray},     {"quantity", StlTokenType::keywordQuantity},
+    {"alias", StlTokenType::keywordAlias},     {"SELECT", StlTokenType::keywordSelect},
+    {"FROM", StlTokenType::keywordFrom},       {"WHERE", StlTokenType::keywordWhere},
+    {"BETWEEN", StlTokenType::keywordBetween}, {"IN", StlTokenType::keywordIn},
+    {"NOT", StlTokenType::keywordNot}};
 
   auto itr = identifierMap.find(lexeme);
   const auto tokenType = (itr == identifierMap.end()) ? StlTokenType::identifier : itr->second;

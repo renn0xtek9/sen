@@ -509,6 +509,15 @@ public:
     classSpec.isAbstract = statement.isAbstract;
     populateClassMembers(classSpec, statement.members);
 
+    if (statement.mocks)
+    {
+      const auto mockTarget = ensureFindType(*statement.mocks, "expecting a valid mocked class", TypeKind::classType);
+      const auto mockClass = dynamicTypeHandleCast<const ClassType>(mockTarget);
+      errorIfNotFound(mockClass, statement.mocks->path.front(), "mock target is not a class");
+      classSpec.parents.push_back(mockClass.value());
+      classSpec.isMock = true;
+    }
+
     const auto& parentToken = statement.extends;
 
     // parent class, if any

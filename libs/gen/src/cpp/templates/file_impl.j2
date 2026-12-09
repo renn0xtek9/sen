@@ -19,7 +19,9 @@
 
 extern "C" SEN_EXPORT void {{ type.instanceMakerFunc }}(const std::string& name, const ::sen::VarMap& args, std::shared_ptr<::sen::NativeObject>& outputStorage)
 {
-## if type.inheritsFromLocalObject
+## if type.isMock
+  outputStorage = std::make_shared<::{{ type.mockNamespace }}::{{ type.mockStubName }}>(name, args);
+## else if type.inheritsFromLocalObject
   outputStorage = std::make_shared<{{ type.namespace }}::{{ type.localName }}>(name, args);
 ## else
   outputStorage = std::make_shared<{{ type.namespace }}::{{ type.localName }}<>>(name, args);

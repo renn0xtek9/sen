@@ -1,4 +1,8 @@
 
+## if isMock
+#include <gmock/gmock.h>
+## endif
+
 namespace {{ namespace }}
 {
 
@@ -114,7 +118,7 @@ public: // {{ iface.name }} methods
 public: // {{ iface.name }} properties
 ## for prop in iface.props
   // {{ prop.name }}
-  [[nodiscard]] inline {{ passedType(prop) }} {{ prop.getter.name }}() const noexcept final;
+  [[nodiscard]] inline {{ passedType(prop) }} {{ prop.getter.name }}() const noexcept ;
 ## if prop.dynamic
   inline void {{ prop.setter.name }}({{ passedType(prop) }} val){% if prop.writeAllowed %}final{% endif %};
   [[nodiscard]] inline {{ passedType(prop) }} {{ prop.nextGetter }}() const noexcept;
@@ -335,6 +339,37 @@ private:
 
 ## endif
 }
+
+## if isMock
+namespace {{ mockNamespace }}
+{
+
+//--------------------------------------------------------------------------------------------------------------
+// {{ mockName }} mock and stub
+//--------------------------------------------------------------------------------------------------------------
+
+class{% if publicSymbols %} SEN_EXPORT{% endif %} {{ mockName }}Mock: public ::{{ namespace }}::{{ localName }}<{{ mockQualName }}>
+{
+public:
+  using {{ localName }}::{{ localName }};
+  ~{{ mockName }}Mock() override = default;
+
+## for method in mockMethods
+## if method.notLocal
+  MOCK_METHOD({{ method.qualType }}, {{ method.nameImpl }},
+              ({{ argList(method.args) }}),
+              ({% if method.constant %}const, {% endif %}override));
+## endif
+## endfor
+## for prop in mockProperties
+  MOCK_METHOD({{ passedType(prop) }}, {{ prop.getter.name }},
+              (),
+              (const, noexcept, override));
+## endfor
+};
+
+}
+## endif
 
 //----------------------------------------------------------------------------------------------------------------------
 // {{ name }} type traits

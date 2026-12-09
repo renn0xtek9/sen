@@ -1,0 +1,7 @@
+package libB;
+
+class ObjectB1
+{
+  fn isActive() -> bool [const];
+  fn getSomeVarOfObjectA() -> i32 [const];
+}

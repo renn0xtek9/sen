@@ -1,0 +1,17 @@
+package libA;
+
+class ObjectA1
+{
+  var someVar : i32 [confirmed];
+  fn doSomething();
+  fn computeSomeValue(input: i32) -> f64 [const];
+  fn findSomeItem(input: string) -> string;
+  fn publishObjectBOnBus();
+
+  event someEventInA1();
+}
+
+class ObjectA2
+{
+  fn someFunction();
+}

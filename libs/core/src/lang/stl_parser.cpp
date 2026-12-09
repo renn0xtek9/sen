@@ -720,7 +720,7 @@ StlClassStatement StlParser::classStatement(bool isAbstract)
 
 void StlParser::classParents(StlClassStatement& statement)
 {
-  // parent_list -> : [extends identifier] (implements identifier)*
+  // parent_list -> : [extends identifier] (implements identifier)* [mocks identifier]
 
   if (!match({StlTokenType::colon}))
   {
@@ -743,6 +743,14 @@ void StlParser::classParents(StlClassStatement& statement)
     else if (match({StlTokenType::keywordImplements}))
     {
       statement.implements.push_back(typeNameStatement({"Expected parent interface for ", className}));
+    }
+    else if (match({StlTokenType::keywordMocks}))
+    {
+      if (statement.mocks)
+      {
+        throw error(previous(), "Cannot mock more than one class.");
+      }
+      statement.mocks = typeNameStatement({"Expected mocked class name for ", className});
     }
     else
     {

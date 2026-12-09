@@ -67,6 +67,7 @@ enum class StlTokenType : uint8_t
   keywordInterface,
   keywordExtends,
   keywordImplements,
+  keywordMocks,
   keywordStruct,
   keywordVariant,
   keywordFalse,

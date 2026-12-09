@@ -89,6 +89,8 @@ std::string toString(const StlToken& token)
       return "keywordExtends";
     case StlTokenType::keywordImplements:
       return "keywordImplements";
+    case StlTokenType::keywordMocks:
+      return "keywordMocks";
     case StlTokenType::keywordStruct:
       return "keywordStruct";
     case StlTokenType::keywordVariant:
@@ -284,6 +286,10 @@ StlTokenType fromString(const std::string& stlTokenType)
   if (stlTokenType == "keywordImplements")
   {
     return StlTokenType::keywordImplements;
+  }
+  if (stlTokenType == "keywordMocks")
+  {
+    return StlTokenType::keywordMocks;
   }
   if (stlTokenType == "keywordStruct")
   {

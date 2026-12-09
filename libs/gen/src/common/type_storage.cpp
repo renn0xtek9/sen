@@ -904,10 +904,28 @@ inja::json TypeStorage::toJson(const sen::ClassType& type) const
   inja::json data = interfaceData(type);
   data["isInterface"] = type.isInterface();
   data["isAbstract"] = type.isAbstract();
+  data["isMock"] = type.isMock();
   data["typeGetterFunc"] = sen::ClassType::computeTypeGetterFuncName(std::string(type.getQualifiedName()));
   data["instanceMakerFunc"] = sen::ClassType::computeInstanceMakerFuncName(std::string(type.getQualifiedName()));
   data["isClassType"] = true;
   data["publicSymbols"] = publicSymbols_;
+
+  if (type.isMock())
+  {
+    const auto& mockParents = type.getParents();
+    if (!mockParents.empty())
+    {
+      const auto& mockParent = *mockParents.front();
+      data["mockNamespace"] = computeCppNamespace(mockParent);
+      data["mockName"] = std::string(mockParent.getName());
+      data["mockStubName"] = std::string(type.getName());
+      data["mockQualName"] = qualLocalName(mockParent, nameSpace_);
+      data["mockMethods"] =
+        toJsonList(sen::makeConstSpan(mockParent.getMethods(sen::ClassType::SearchMode::includeParents)));
+      data["mockProperties"] =
+        toJsonList(sen::makeConstSpan(mockParent.getProperties(sen::ClassType::SearchMode::includeParents)));
+    }
+  }
 
   // constructor
   auto constructor = type.getConstructor();
@@ -1083,8 +1101,9 @@ inja::json TypeStorage::toJson(const sen::ClassType& type) const
     data["implementsMethods"] = implementsMethods;
   }
 
-  data["implementsInstanceMaker"] = type.getMethods(sen::ClassType::SearchMode::includeParents).empty() &&
-                                    !hasCheckedProperties(type, sen::ClassType::SearchMode::includeParents);
+  data["implementsInstanceMaker"] =
+    type.isMock() || (type.getMethods(sen::ClassType::SearchMode::includeParents).empty() &&
+                      !hasCheckedProperties(type, sen::ClassType::SearchMode::includeParents));
 
   return data;
 }

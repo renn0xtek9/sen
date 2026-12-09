@@ -1,0 +1,11 @@
+import "stl/lib_a.stl"
+
+package lib_b_test;
+
+class ObjectA1Mock : mocks libA.ObjectA1
+{
+}
+
+class ObjectA2Mock : mocks libA.ObjectA2
+{
+}
